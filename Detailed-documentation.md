@@ -1,5 +1,3 @@
-# Detailed documentation
-
 ## Annotation processor
 
 Magic happens when JAX-RS Linker JAR is added into the classpath of your application.
