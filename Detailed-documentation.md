@@ -15,6 +15,8 @@ There are various ways to bootstrap a JAX-RS application.
 If your application defines servlet mappings via a `web.xml` file, you must annotate your [Application](https://docs.oracle.com/javaee/6/api/javax/ws/rs/core/Application.html) subclass with the servlet handling your API requests:
 
 ```java
+package my;
+
 @ExposedApplication(servletName = "my.Configuration")
 public class Configuration extends Application {
 }
