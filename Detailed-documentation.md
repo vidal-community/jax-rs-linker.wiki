@@ -34,7 +34,7 @@ public class Configuration extends Application {
 
 #### `Configuration` subclass only
 
-#### No Configuration subclass
+#### No `Configuration` subclass
 
 ### `@Self`
 
