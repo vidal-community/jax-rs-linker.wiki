@@ -199,4 +199,8 @@ public class FooClassificationResource {
 
 After compilation, you can access `com.acme.resource.FooClassificationResourceLinker#relatedBarResource`. The link would resemble something like `/my/url/pattern/foo/{id}/bar` (`/my/url/pattern` comes from the configuration sections).
 
+#### `@SubResource` qualifier
+
+
+
 ## Link!
