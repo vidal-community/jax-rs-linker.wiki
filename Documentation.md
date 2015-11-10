@@ -10,12 +10,14 @@ Its annotation processors will kick in at compile-time, whenever one of the supp
 There are various ways to bootstrap a JAX-RS application.
 `@ExposedApplication` comes with JAX-RS Linker and serves to detect the declared context path.
 
-#### `Configuration` subclass and `web.xml`
+#### `javax.ws.rs.core.Application` subclass and `web.xml`
 
 If your application defines servlet mappings via a `web.xml` file, you must annotate your [Application](https://docs.oracle.com/javaee/6/api/javax/ws/rs/core/Application.html) subclass with the servlet handling your API requests:
 
 ```java
 package my;
+
+import javax.ws.rs.core.Application;
 
 @ExposedApplication(servletName = "my.Configuration")
 public class Configuration extends Application {
@@ -34,9 +36,9 @@ public class Configuration extends Application {
     </servlet-mapping>
 ```
 
-#### `Configuration` subclass only
+#### `javax.ws.rs.core.Application` subclass only
 
-#### No `Configuration` subclass
+#### `web.xml` only
 
 ### `@Self`
 
