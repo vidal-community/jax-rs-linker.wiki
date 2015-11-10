@@ -80,7 +80,8 @@ public class Configuration extends Application {
 
 #### `javax.ws.rs.core.Application` subclass only
 
-In case you do not use any `web.xml`, you will need the same change will be very similar as in the previous section. In such a scenario, `@ExposedApplication` processor will detect the sibling `@ApplicationPath` annotation. Therefore, you do not need to specify any attribute to `@ExposedApplication`.
+In case you do not use any `web.xml`, the required configuration remains very similar to the one in the previous section. In such a scenario, `@ExposedApplication` processor detects the sibling `@ApplicationPath` annotation. Therefore, you do not need to specify any attribute to `@ExposedApplication`.
+
 Your `Application` subclass should look like:
 
 ```
