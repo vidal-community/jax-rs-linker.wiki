@@ -1,7 +1,6 @@
 # Annotation processor
 
-Magic happens when JAX-RS Linker JAR is added into the classpath of your application.
-Its annotation processors will kick in at compile-time, whenever one of the supported annotations are supported.
+## Why?
 
 ## Bootstrap!
 
