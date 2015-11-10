@@ -1,9 +1,15 @@
-## Annotation processor
+# Annotation processor
 
 Magic happens when JAX-RS Linker JAR is added into the classpath of your application.
 Its annotation processors will kick in at compile-time, whenever one of the supported annotations are supported.
 
-### Using the released version
+## Bootstrap!
+
+### Dependency management
+
+JAX-RS Linker is available in Maven Central and its snapshots are also made available.
+
+#### Released version
 
 For Maven users, just append:
 
@@ -19,7 +25,7 @@ Where [`${latest.version}`](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22f
 
 If you do not use any build tool, you can still grab the correct JAR from the previous link.
 
-### Snapshot version
+#### Snapshot version
 
 If you feel adventurous, you can actually depend on a SNAPSHOT version of JAX-RS Linker.
 You'll need a bit more configuration, though. For Maven users, this can be done as follows in your project POM file:
@@ -41,14 +47,12 @@ You'll need a bit more configuration, though. For Maven users, this can be done 
 </repositories>
 ```
 
-## Bootstrap JAX-RS Linker
-
-### `@ExposedApplication`
+### JAX-RS configuration with `@ExposedApplication`
 
 There are various ways to bootstrap an JAX-RS application.
 `@ExposedApplication` comes with JAX-RS Linker and serves to detect the declared context path.
 
-Here are the possible configuration states of your application:
+Here are the possible configuration states of your application and the steps to follow for each.
 
 #### `javax.ws.rs.core.Application` subclass and `web.xml`
 
@@ -129,6 +133,10 @@ package com.acme.resources;
 import fr.vidal.oss.jax_rs_linker.api.ExposedApplication;
 ```
 
+## Declare!
+
 ### `@Self`
 
 ### `@SubResource`
+
+## Link!
