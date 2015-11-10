@@ -163,7 +163,7 @@ public class FooClassificationResource {
 }
 ```
 
-Once compilation is done, you can access `com.acme.resource.ClassificationResourceLinker#self()` (more on that later). The link would resemble something like `/my/url/pattern/foo` (`/my/url/pattern` comes the configuration sections).
+Once compilation is done, you can access `com.acme.resource.ClassificationResourceLinker#self()` (more on that later). The link would resemble something like `/my/url/pattern/foo` (`/my/url/pattern` comes from the configuration sections).
 
 Please note that if you declare another alternative API related to the same resource, you cannot declare another `@Self` but rather declare a `@SubResource`.
 
@@ -197,6 +197,6 @@ public class FooClassificationResource {
 }
 ```
 
-After compilation, you can access `com.acme.resource.FooClassificationResourceLinker#relatedBarResource`. The link would resemble something like `/my/url/pattern/foo/{id}/bar` (`/my/url/pattern` comes the configuration sections).
+After compilation, you can access `com.acme.resource.FooClassificationResourceLinker#relatedBarResource`. The link would resemble something like `/my/url/pattern/foo/{id}/bar` (`/my/url/pattern` comes from the configuration sections).
 
 ## Link!
