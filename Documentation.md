@@ -135,8 +135,69 @@ import fr.vidal.oss.jax_rs_linker.api.ExposedApplication;
 
 ## Declare!
 
+Now that JAX-RS Linker knows how to properly create links, it's time to declare them in your application!
+Links come in two flavors: `@Self` and `@SubResource`
+
 ### `@Self`
 
+As you may have guessed, `@Self` denotes the canonical URI to a JAX-RS resource. 
+
+`@Self` is mandatory on every JAX-RS resource you need to link *from*.
+There must be exactly one resource method annotated with `@Self` on such classes.
+
+Here is an example:
+
+```java
+package com.acme.resource;
+
+@Path("/foo")
+public class FooClassificationResource {
+
+   @GET
+   @Self
+   public Feed searchFooClassification(@QueryParam("q") String query, 
+                                       @BeanParam Paging paging) {
+
+      // [...]
+   }
+
+}
+```
+
+Once compilation is done, you can access `com.acme.resource.ClassificationResourceLinker#self()` (more on that later). The link would resemble something like `/my/url/pattern/foo` (`/my/url/pattern` comes the configuration sections).
+
+Please note that if you declare another alternative API related to the same resource, you cannot declare another `@Self` but rather declare a `@SubResource`.
+
 ### `@SubResource`
+
+`@SubResource` denotes alternative API for the same resource.
+Following up the previous example, let's say you have FooClassification and `com.acme.resource.BarResource. If you declare an API that describes `Bar` elements found via some a `Foo` classification element, `@SubResource` comes in handy:
+
+```java
+package com.acme.resource;
+
+@Path("/foo")
+public class FooClassificationResource {
+
+   @GET
+   @Self
+   public Feed searchFooClassification(@QueryParam("q") String query, 
+                                       @BeanParam Paging paging) {
+
+      // [...]
+   }
+
+   @GET
+   @Path("/{id}/bar")
+   @SubResource(com.acme.resource.BarResource.class)
+   public Feed searchBarFromFooClassification(@PathParam("id") long fooId) {
+
+      // [...]
+   } 
+
+}
+```
+
+After compilation, you can access `com.acme.resource.FooClassificationResourceLinker#relatedBarResource`. The link would resemble something like `/my/url/pattern/foo/{id}/bar` (`/my/url/pattern` comes the configuration sections).
 
 ## Link!
