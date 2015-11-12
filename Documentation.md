@@ -2,7 +2,7 @@
 
 ## Why?
 
-[JAX-RS](https://jax-rs-spec.java.net/) specification has been around for [almost a decade](https://jsr311.java.net/history.html). While the implementations offer good support for writing API, we cannot say the same (to the best of our knowledge) for hypermedia support.
+[JAX-RS](https://jax-rs-spec.java.net/) specification has been around for [almost a decade](https://jsr311.java.net/history.html). While the implementations offer good support for writing API, we cannot say the same (to the best of our knowledge) regarding hypermedia support.
 
 For instance, the [declarative hyperlinking](https://jersey.java.net/documentation/latest/user-guide.html#declarative-linking) feature of [Jersey](https://jersey.java.net) is interesting but requires quite a lot of specific code for information (mostly) already known at compile-time!
 
