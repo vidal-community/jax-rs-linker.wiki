@@ -1,4 +1,4 @@
-# Annotation processor
+# JAX-RS Linker in action
 
 ## Why?
 
@@ -320,3 +320,7 @@ Let us now develop and focus on `FooResource#searchBarFromFoo`:
 ```
 
 `@QueryParam` annotations are also parsed (from [`@BeanParam`](https://dzone.com/articles/new-jax-rs-20-%E2%80%93-beanparam) as well, just like `@PathParam`) and generate enums such as `FooResourceQueryParameters` to be used in `append` calls (instead of the above `replace`).
+
+## Conclusion
+
+JAX-RS Linker gives you the programmatic power to retrieve your declared API hyperlinks with no runtime penalty!
