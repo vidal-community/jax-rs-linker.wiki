@@ -2,6 +2,14 @@
 
 ## Why?
 
+[JAX-RS](https://jax-rs-spec.java.net/) specification has been around for [almost a decade](https://jsr311.java.net/history.html). While the implementations offer good support for writing API, we cannot say the same (to the best of our knowledge) for hypermedia support.
+
+For instance, the [declarative hyperlinking](https://jersey.java.net/documentation/latest/user-guide.html#declarative-linking) feature of [Jersey](https://jersey.java.net) is interesting but requires quite a lot of specific code for information (mostly) already known at compile-time!
+
+JAX-RS Linker (JRL) tries to solve this by offering a very thin API over JAX-RS and rely on the existing JAX-RS metadata.
+
+While it works for most scenarios, if you declare your resources programmatically (with Jersey's [ResourceBuilder](https://jersey.java.net/documentation/latest/user-guide.html#resource-builder) for instance), JRL won't work. Indeed, JRL processes API mapping annotations (`@Path`, `@GET` ...) at compile time.
+
 ## Bootstrap!
 
 ### Dependency management
