@@ -323,4 +323,4 @@ Let us now develop and focus on `FooResource#searchBarFromFoo`:
 
 ## Conclusion
 
-JAX-RS Linker gives you the programmatic power to retrieve your declared API hyperlinks with no runtime penalty!
+JAX-RS Linker gives you the programmatic power to retrieve your declared API hyperlinks in a typesafe way with no runtime penalty!
