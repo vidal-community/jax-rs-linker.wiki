@@ -305,14 +305,16 @@ Let us now develop and focus on `FooResource#searchBarFromFoo`:
          "</feed>",
          FooResourceLinker.fooResourceLinker()
             .relatedBarResource()
+            // for fooId=42, this will yield "/my/url/pattern/foo/42/bar"
             .replace(FooResourcePathParameters.ID, fooId)
-            .value(), // for fooId=42, this will yield "/my/url/pattern/foo/42/bar"
+            .value(),
          // let's assume `BarResource` defines a `@Self` JAX-RS method (with an "id" parameter)
          // this also means
          BarResourceLinker.barResourceLinker()
             .relatedBarResource()
+            // for bar.getId()=4242, this will yield "/my/url/pattern/bar/4242"
             .replace(BarResourcePathParameters.ID, bar.getId())
-            .value(), // for bar.getId()=4242, this will yield "/my/url/pattern/bar/4242"
+            .value()
       );
    }
 ```
