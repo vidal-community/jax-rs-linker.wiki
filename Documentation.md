@@ -164,7 +164,7 @@ public class FooResource {
 
    @GET
    @Self
-   public Feed searchFoo(@QueryParam("q") String query, 
+   public Response searchFoo(@QueryParam("q") String query, 
                          @BeanParam Paging paging) {
 
       // [...]
@@ -195,7 +195,7 @@ public class FooResource {
 
    @GET
    @Self
-   public Feed searchFoo(@QueryParam("q") String query, 
+   public Response searchFoo(@QueryParam("q") String query, 
                          @BeanParam Paging paging) {
 
       // [...]
@@ -204,7 +204,7 @@ public class FooResource {
    @GET
    @Path("/{id}/bar")
    @SubResource(com.acme.resource.BarResource.class)
-   public Feed searchBarFromFoo(@PathParam("id") long fooId) {
+   public Response searchBarFromFoo(@PathParam("id") long fooId) {
 
       // [...]
    } 
@@ -229,7 +229,7 @@ public class FooResource {
 
    @GET
    @Self
-   public Feed searchFoo(@QueryParam("q") String query, 
+   public Response searchFoo(@QueryParam("q") String query, 
                          @BeanParam Paging paging) {
 
       // [...]
@@ -238,7 +238,7 @@ public class FooResource {
    @GET
    @Path("/{id}/bar")
    @SubResource(com.acme.resource.BarResource.class)
-   public Feed searchBarFromFoo(@PathParam("id") long fooId) {
+   public Response searchBarFromFoo(@PathParam("id") long fooId) {
 
       // [...]
    } 
@@ -246,7 +246,7 @@ public class FooResource {
    @GET
    @Path("/{id}/bar/other")
    @SubResource(value = com.acme.resource.BarResource.class, qualifier = "other")
-   public Feed searchOtherBarFromFoo(@PathParam("id") long fooId) {
+   public Response searchOtherBarFromFoo(@PathParam("id") long fooId) {
 
       // [...]
    } 
@@ -280,10 +280,10 @@ Let us now develop and focus on `FooResource#searchBarFromFoo`:
    @GET
    @Path("/{id}/bar")
    @SubResource(com.acme.resource.BarResource.class)
-   public Feed searchBarFromFoo(@PathParam("id") long fooId) {
+   public Response searchBarFromFoo(@PathParam("id") long fooId) {
       Bar bar = fooRepository.findBar(fooId);
       // don't do this at home, this is done this way for "brevity" ;-)
-      return String.format(
+      return Response.ok(String.format(
          "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
          "<feed xmlns=\"http://www.w3.org/2005/Atom\">\n" +
          "   <title>Bar feed</title>\n" +
@@ -315,7 +315,7 @@ Let us now develop and focus on `FooResource#searchBarFromFoo`:
             // for bar.getId()=4242, this will yield "/my/url/pattern/bar/4242"
             .replace(BarResourcePathParameters.ID, bar.getId())
             .value()
-      );
+      ));
    }
 ```
 
