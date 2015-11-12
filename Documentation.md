@@ -6,7 +6,7 @@
 
 ### Dependency management
 
-JAX-RS Linker is available in Maven Central and its snapshots are also made available.
+JAX-RS Linker is available in Maven Central (releases and snapshot versions).
 
 #### Released version
 
@@ -22,7 +22,7 @@ For Maven users, just append:
 
 Where [`${latest.version}`](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22fr.vidal.oss%22%20AND%20a%3A%22jax-rs-linker%22) refers to the latest available version of JAX-RS Linker on Maven Central.
 
-If you do not use any build tool, you can still grab the correct JAR from the previous link.
+If you do not use any build tool, you can still grab the correct JAR from [there](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22fr.vidal.oss%22%20AND%20a%3A%22jax-rs-linker%22).
 
 #### Snapshot version
 
@@ -135,11 +135,11 @@ import fr.vidal.oss.jax_rs_linker.api.ExposedApplication;
 ## Declare!
 
 Now that JAX-RS Linker knows how to properly create links, it's time to declare them in your application!
-Links come in two flavors: `@Self` and `@SubResource`
+Links come in two flavors: `@Self` and `@SubResource`.
 
 ### `@Self`
 
-As you may have guessed, `@Self` denotes the canonical URI to a JAX-RS resource. 
+As you may have guessed, `@Self` denotes the canonical API of a JAX-RS resource. 
 
 `@Self` is mandatory on every JAX-RS resource you need to link *from*.
 There must be exactly one resource method annotated with `@Self` on such classes.
@@ -150,12 +150,12 @@ Here is an example:
 package com.acme.resource;
 
 @Path("/foo")
-public class FooClassificationResource {
+public class FooResource {
 
    @GET
    @Self
-   public Feed searchFooClassification(@QueryParam("q") String query, 
-                                       @BeanParam Paging paging) {
+   public Feed searchFoo(@QueryParam("q") String query, 
+                         @BeanParam Paging paging) {
 
       // [...]
    }
@@ -163,25 +163,27 @@ public class FooClassificationResource {
 }
 ```
 
-Once compilation is done, you can access `com.acme.resource.ClassificationResourceLinker#self()` (more on that later). The link would resemble something like `/my/url/pattern/foo` (`/my/url/pattern` comes from the configuration sections).
+Once compilation is done, you can access `com.acme.resource.FooResourceLinker#self()` (more on that later). The link would resemble something like `/my/url/pattern/foo` (`/my/url/pattern` comes from the configuration sections).
 
 Please note that if you declare another alternative API related to the same resource, you cannot declare another `@Self` but rather declare a `@SubResource`.
 
 ### `@SubResource`
 
-`@SubResource` denotes alternative API for the same resource.
-Following up the previous example, let's say you have FooClassification and `com.acme.resource.BarResource. If you declare an API that describes `Bar` elements found via some a `Foo` classification element, `@SubResource` comes in handy:
+`@SubResource` denotes alternative API within a resource, most often linking to other resources. 
+`@SubResource` bears one mandatory attribute of type `Class<?>` which is the type of the linked resource. There can be **only one annotation** `@SubResource` with a given type within a resource. If you have several APIs related to a resource within a given resource, the section on qualifier will explain how to proceed.
+
+Following up the previous example, let's say you have Foo and `com.acme.resource.BarResource`. If you declare an API that describes `Bar` elements found via some a `Foo`  element, `@SubResource` comes in handy:
 
 ```java
 package com.acme.resource;
 
 @Path("/foo")
-public class FooClassificationResource {
+public class FooResource {
 
    @GET
    @Self
-   public Feed searchFooClassification(@QueryParam("q") String query, 
-                                       @BeanParam Paging paging) {
+   public Feed searchFoo(@QueryParam("q") String query, 
+                         @BeanParam Paging paging) {
 
       // [...]
    }
@@ -189,7 +191,7 @@ public class FooClassificationResource {
    @GET
    @Path("/{id}/bar")
    @SubResource(com.acme.resource.BarResource.class)
-   public Feed searchBarFromFooClassification(@PathParam("id") long fooId) {
+   public Feed searchBarFromFoo(@PathParam("id") long fooId) {
 
       // [...]
    } 
@@ -197,10 +199,45 @@ public class FooClassificationResource {
 }
 ```
 
-After compilation, you can access `com.acme.resource.FooClassificationResourceLinker#relatedBarResource`. The link would resemble something like `/my/url/pattern/foo/{id}/bar` (`/my/url/pattern` comes from the configuration sections).
+After compilation, you can access `com.acme.resource.FooResourceLinker#relatedBarResource`. The link would resemble something like `"/my/url/pattern/foo/{id}/bar"` (`"/my/url/pattern"` comes from the configuration sections).
 
 #### `@SubResource` qualifier
 
+As mentioned previously, there cannot be several `@SubResource` related to a given resource within the same class... unless you use qualifiers:
 
+```java
+package com.acme.resource;
+
+@Path("/foo")
+public class FooResource {
+
+   @GET
+   @Self
+   public Feed searchFoo(@QueryParam("q") String query, 
+                         @BeanParam Paging paging) {
+
+      // [...]
+   }
+
+   @GET
+   @Path("/{id}/bar")
+   @SubResource(com.acme.resource.BarResource.class)
+   public Feed searchBarFromFoo(@PathParam("id") long fooId) {
+
+      // [...]
+   } 
+
+   @GET
+   @Path("/{id}/bar/other")
+   @SubResource(value = com.acme.resource.BarResource.class, qualifier = "other")
+   public Feed searchOtherBarFromFoo(@PathParam("id") long fooId) {
+
+      // [...]
+   } 
+
+}
+```
+
+Not only will `com.acme.resource.FooResourceLinker#relatedBarResource` (`"/{id}/bar"`) be generated but also `com.acme.resource.FooResourceLinker#relatedBarResourceOther` (`"/{id}/bar/other"`).
 
 ## Link!
