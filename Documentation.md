@@ -257,3 +257,64 @@ public class FooResource {
 Not only will `com.acme.resource.FooResourceLinker#relatedBarResource` (`"/{id}/bar"`) be generated but also `com.acme.resource.FooResourceLinker#relatedBarResourceOther` (`"/{id}/bar/other"`).
 
 ## Link!
+
+If the application has properly compiled, `com.acme.resource.FooResourceLinker`, `com.acme.resource.FooResourcePathParameters` and `com.acme.resource.BarResourceLinker` should have been generated and compiled as well.
+
+Let us now develop and focus on `FooResource#searchBarFromFoo`:
+
+```java
+
+   /*
+    * [...]
+    */
+   
+   @Inject
+   public FooResource(FooRepository fooRepository) {
+      this.fooRepository = fooRepository;
+   }
+
+   /*
+    * [...]
+    */
+
+   @GET
+   @Path("/{id}/bar")
+   @SubResource(com.acme.resource.BarResource.class)
+   public Feed searchBarFromFoo(@PathParam("id") long fooId) {
+      Bar bar = fooRepository.findBar(fooId);
+      // don't do this at home, this is done this way for "brevity" ;-)
+      return String.format(
+         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n" +
+         "<feed xmlns=\"http://www.w3.org/2005/Atom\">\n" +
+         "   <title>Bar feed</title>\n" +
+         // FIRST LINK HERE
+         "   <link rel=\"self\" type=\"application/atom+xml\" href=\"%s\"/>\n" +
+         "   <updated>2015-11-12T00:00:00Z</updated>\n" +
+         "   <author>\n" +
+         "      <name>VIDAL</name>\n" +
+         "   </author>\n" +
+         "   <id>super-feed-id</id>\n" +
+         "   <entry>\n" +
+         "      <title>This is a simplistic Atom entry example</title>\n" +
+         // SECOND LINK HERE
+         "      <link rel=\"alternate\" type=\"application/atom+xml\" href=\"%s\" title=\"BAR\" />\n" +
+         "      <id>super-entry-id</id>\n" +
+         "      <updated>1986-03-04T00:00:00Z</updated>\n" +
+         "      <summary>Bar: barbare à barre ?</summary>\n" +
+         "   </entry>\n" +
+         "</feed>",
+         FooResourceLinker.fooResourceLinker()
+            .relatedBarResource()
+            .replace(FooResourcePathParameters.ID, fooId)
+            .value(), // for fooId=42, this will yield "/my/url/pattern/foo/42/bar"
+         // let's assume `BarResource` defines a `@Self` JAX-RS method (with an "id" parameter)
+         // this also means
+         BarResourceLinker.barResourceLinker()
+            .relatedBarResource()
+            .replace(BarResourcePathParameters.ID, bar.getId())
+            .value(), // for bar.getId()=4242, this will yield "/my/url/pattern/bar/4242"
+      );
+   }
+```
+
+`@QueryParam` annotations are also parsed (from [`@BeanParam`](https://dzone.com/articles/new-jax-rs-20-%E2%80%93-beanparam) as well, just like `@PathParam`) and generate enums such as `FooResourceQueryParameters` to be used in `append` calls (instead of the above `replace`).
