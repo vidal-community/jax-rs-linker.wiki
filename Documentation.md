@@ -14,7 +14,7 @@ While it works for most scenarios, if you declare your resources programmaticall
 
 ### Dependency management
 
-JAX-RS Linker is available in Maven Central (releases and snapshot versions).
+JRL is available in Maven Central (releases and snapshot versions).
 
 #### Released version
 
@@ -28,13 +28,13 @@ For Maven users, just append:
 </dependency>
 ```
 
-Where [`${latest.version}`](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22fr.vidal.oss%22%20AND%20a%3A%22jax-rs-linker%22) refers to the latest available version of JAX-RS Linker on Maven Central.
+Where [`${latest.version}`](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22fr.vidal.oss%22%20AND%20a%3A%22jax-rs-linker%22) refers to the latest available version of JRL on Maven Central.
 
 If you do not use any build tool, you can still grab the correct JAR from [there](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22fr.vidal.oss%22%20AND%20a%3A%22jax-rs-linker%22).
 
 #### Snapshot version
 
-If you feel adventurous, you can actually depend on a SNAPSHOT version of JAX-RS Linker.
+If you feel adventurous, you can actually depend on a SNAPSHOT version of JRL.
 You'll need a bit more configuration, though. For Maven users, this can be done as follows in your project POM file:
 
 ```xml
@@ -57,7 +57,7 @@ You'll need a bit more configuration, though. For Maven users, this can be done 
 ### JAX-RS configuration with `@ExposedApplication`
 
 There are various ways to bootstrap an JAX-RS application.
-`@ExposedApplication` comes with JAX-RS Linker and serves to detect the declared context path.
+`@ExposedApplication` comes with JRL and serves to detect the declared context path.
 
 Here are the possible configuration states of your application and the steps to follow for each.
 
