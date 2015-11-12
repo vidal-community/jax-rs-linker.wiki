@@ -149,6 +149,8 @@ Here is an example:
 ```java
 package com.acme.resource;
 
+import fr.vidal.oss.jax_rs_linker.api.Self;
+
 @Path("/foo")
 public class FooResource {
 
@@ -176,6 +178,9 @@ Following up the previous example, let's say you have Foo and `com.acme.resource
 
 ```java
 package com.acme.resource;
+
+import fr.vidal.oss.jax_rs_linker.api.Self;
+import fr.vidal.oss.jax_rs_linker.api.SubResource;
 
 @Path("/foo")
 public class FooResource {
@@ -207,6 +212,9 @@ As mentioned previously, there cannot be several `@SubResource` related to a giv
 
 ```java
 package com.acme.resource;
+
+import fr.vidal.oss.jax_rs_linker.api.Self;
+import fr.vidal.oss.jax_rs_linker.api.SubResource;
 
 @Path("/foo")
 public class FooResource {
