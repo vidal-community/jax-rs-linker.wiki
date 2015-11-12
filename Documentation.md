@@ -1,6 +1,6 @@
 # JAX-RS Linker in action
 
-## Why?
+## Why would I need this?
 
 [JAX-RS](https://jax-rs-spec.java.net/) specification has been around for [almost a decade](https://jsr311.java.net/history.html). While the implementations offer good support for writing API, we cannot say the same (to the best of our knowledge) regarding hypermedia support.
 
