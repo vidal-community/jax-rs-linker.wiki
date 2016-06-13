@@ -25,6 +25,7 @@ For Maven users, just append:
    <groupId>fr.vidal.oss</groupId>
    <artifactId>jax-rs-linker</artifactId>
    <version>${latest.version}</version>
+   <optional>true</optional>
 </dependency>
 ```
 
